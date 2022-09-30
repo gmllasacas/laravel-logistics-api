@@ -1,0 +1,565 @@
+@CHARSET "UTF-8";
+img.logo {
+	max-width: 220px;
+	margin: 5px;
+}
+
+aside.test-form-wrap {
+	background: #f3f7fa;
+	border-top: 1px solid #ccc;
+	border-bottom: 1px solid #ccc;
+}
+.test-form .form-line .label {
+	min-width: 120px;
+	margin-right: 10px;
+	display: inline-block;
+}
+.test-form .form-line .form-input {
+	width: 240px;
+}
+.test-form .loader {
+	margin-left: 135px;
+	display: none;
+}
+
+code.success {
+	background: #6ac174;
+	text-shadow: none;
+}
+code.error {
+	background: #c97a7e;
+	text-shadow: none;
+}
+code.response-code {
+	display: block;
+}
+
+html {
+	background: #fff;
+}
+
+body {
+	color: #101213;
+}
+
+.page-wrapper {
+	margin-left: 236px;
+	background: #fff;
+}
+
+.tocify-wrapper {
+	width: 236px;
+	background-color: #F8F9F9;
+	font-weight: normal;
+}
+
+.tocify-wrapper > .search::before {
+	display: none;
+}
+
+.tocify-wrapper > .search img {
+	position: absolute;
+	right: 31px;
+	top: 29px;
+}
+
+.tocify-wrapper .search input {
+	margin: 18px 19px 38px 17px;
+	width: 200px;
+	border-radius: 4px;
+	border: 1px solid #D3D9DD;
+    box-sizing: border-box;
+	background: #fff;
+	padding: 7px 44px 7px 12px;
+	color: #637a82;
+	font-family: 'TT Hoves Regular';
+	font-size: 14px;
+	line-height: 24px;
+}
+
+.tocify-wrapper .search-results {
+	background: #f7fbfc;
+}
+
+.tocify-wrapper .search-results li {
+	color: #002f40;
+}
+
+.tocify-wrapper .search-results li a {
+	color: #002f40;
+}
+
+.tocify-wrapper .tocify-item {
+	font-size: 16px;
+	line-height: 1;
+	color: #000000;
+	font-family: 'TT Hoves Regular';
+	box-shadow: none;
+}
+
+.tocify-wrapper .tocify-item.tocify-focus, .tocify-wrapper .tocify-item.focus-sub {
+	background-color: #F8F9F9;
+	color: #000000;
+	box-shadow: none;
+	-webkit-box-shadow:inset 2px 0px 0px 0px #FF2C58;
+	-moz-box-shadow:inset 2px 0px 0px 0px #FF2C58;
+	box-shadow:inset 2px 0px 0px 0px #FF2C58;
+}
+
+.tocify-wrapper .tocify-item a {
+	padding: 16px 24px;
+}
+
+.tocify-wrapper .tocify-subheader {
+	background: #f7fbfc;
+}
+
+.tocify-wrapper .tocify-subheader .tocify-item {
+	font-family: 'TT Hoves Regular';
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.tocify-wrapper .tocify-subheader .tocify-item.tocify-focus {
+	background: #e1edf0;
+	box-shadow: none;
+}
+
+.tocify-wrapper .tocify-subheader .tocify-item a {
+	padding: 14px 24px 14px 40px;
+}
+
+.page-wrapper .dark-box {
+	top: -56px;
+}
+
+.content h1 {
+	border: none;
+	margin-top: 56px !important;
+	margin-bottom: 24px;
+	display: block;
+    padding: 0 34px 0 20px;
+	-webkit-box-shadow:inset 4px 0px 0px 0px #FF2C58;
+	-moz-box-shadow:inset 4px 0px 0px 0px #FF2C58;
+	box-shadow:inset 4px 0px 0px 0px #FF2C58;
+	font-family: 'TT Hoves Medium';
+	font-size: 48px;
+	background-image: none;
+	line-height: 56px;
+	background: #fff;
+	font-weight: 600;
+}
+
+.content h2 {
+    padding: 2px 34px 2px 20px;
+	margin-top: 0px !important;
+	margin-bottom: 13px;
+	font-family: 'TT Hoves Medium';
+	font-size: 32px;
+	line-height: 36px;
+	font-weight: normal;
+	border-top: none;
+    font-weight: 600;
+}
+
+.content .horizontal-line {
+	margin-top: 44px;
+	height: 1px;
+	background-color: #C5CED9;
+	margin-left: 20px;
+	margin-right: calc(50% + 34px);
+}
+
+.content p {
+	margin-bottom: 20px;
+	padding: 0 34px 0 20px;
+	font-family: 'TT Hoves Regular';
+	font-size: 14px;
+	line-height: 24px;
+	text-shadow: none;
+}
+
+.content p a {
+	color: #101213;
+	text-decoration: underline;
+}
+
+.content code {
+	font-size: 16px;
+	line-height: 24px;
+	background: #FEF6C9;
+	border-radius: 0;
+	padding: 1px 5px;
+	font-family: 'TT Hoves Regular';
+}
+
+.content h3 {
+	margin-top: 40px;
+	margin-bottom: 24px;
+    padding: 6px 34px 6px 20px;
+	font-family: 'TT Hoves Medium';
+	font-size: 24px;
+	line-height: 28px;
+}
+
+.content table {
+	padding: 0 34px 0 24px;
+	text-shadow: none;
+	width: 50%;
+}
+
+.content table tr, .content table tr:last-child {
+	border-bottom: 1px solid #C5CED9;
+}
+
+.content table tr td {
+	padding: 12px 0 12px 0;
+	background: #fff !important;
+	font-family: 'TT Hoves Regular';
+	font-size: 14px;
+	line-height: 24px;
+    vertical-align: middle;
+    color: #000000;
+}
+
+.content table tbody tr td:first-child {
+	font-family: 'TT Hoves Regular';
+}
+
+.content table tr td:nth-of-type(1) {
+	min-width: 148px;
+	padding-right: 24px;
+}
+.content table tr td:nth-of-type(2) {
+	min-width: 74px;
+	padding-right: 16px;
+}
+.content table tr td:nth-of-type(3) {
+	width: 100%;
+}
+
+.content table thead tr td {
+	padding-top: 0;
+	padding-bottom: 12px;
+	font-family: 'TT Hoves Medium';
+	font-size: 12px;
+	line-height: 1;
+	letter-spacing: 0.2em;
+	text-transform:uppercase;
+    color: #000000;
+}
+
+.content aside {
+	border: none;
+	background: #fff;
+	margin-top: 0;
+	padding: 0 24px;
+	margin-bottom: 40px;
+}
+
+.content aside form {
+	width: 476px;
+}
+
+.test-form .form-line {
+	margin-bottom: 12px;
+}
+
+.test-form .form-line .label {
+	min-width: 160px;
+	width: 160px;
+	margin-right: 12px;
+	font-family: 'TT Hoves Regular';
+	font-size: 14px;
+	line-height: 1;
+	word-break: break-all;
+}
+
+.test-form .form-line .form-input {
+	width: 284px;
+	padding: 4px 6px 4px 6px;
+	border-radius: 4px;
+	border: 2px solid #e1edf0;
+	font-family: 'TT Hoves Regular';
+	font-size: 14px;
+	line-height: 1.43;
+	color: #002f40;
+}
+
+.test-form .form-line .form-input:focus {
+	border: 2px solid #04404d;
+	background: #f2f7f8;
+}
+
+.test-form .form-line input[name=submit] {
+	float: right;
+	width: 115px;
+	margin: 0 0 0 16px;
+	padding: 8px 24px;
+	border-radius: 0px;
+	background: #FFFFFF;
+	font-family: 'TT Hoves Medium';
+	font-size: 16px;
+	line-height: 24px;
+	color: #101213;
+	border: 2px solid #FF2C58;
+	box-shadow: none;
+}
+
+.test-form .form-line input[name=clear] {
+	float: right;
+	background: none;
+	border: none;
+	box-shadow: none;
+	margin-top: 16px;
+	padding: 0;
+	font-family: 'TT Hoves Medium';
+	font-size: 16px;
+	line-height: 1;
+	color: #101213;
+}
+
+.test-form .form-line.form-buttons {
+	height: 48px;
+}
+
+.clear {
+	clear: both;
+}
+
+.content h4 {
+	margin: 24px 0 17px 0;
+	font-family: 'TT Hoves Medium';
+	font-size: 12px;
+	line-height: 1;
+	letter-spacing: 1px;
+	color: #637a82;
+	text-transform: uppercase;
+	font-weight: normal;
+	text-shadow: none;
+}
+
+.try-btn {
+	cursor: pointer;
+}
+
+.try-btn img {
+    margin-bottom: 4px;
+    margin-left: 14px;
+}
+
+.try-btn:not(.collapsed) img {
+	transform: rotate(180deg);
+}
+
+aside.test-form-wrap.collapsed {
+	display: none;
+}
+
+aside.test-form-wrap p {
+	font-family: 'TT Hoves Regular';
+	font-size: 14px;
+	font-weight: normal;
+	line-height: 1.43;
+	color: #002f40;
+	margin-bottom: 8px;
+	padding: 0;
+}
+
+aside.test-form-wrap p code {
+	background: #e1edf0;
+	border-radius: 4px;
+	padding: 2px 4px;
+	font-family: 'TT Hoves Regular';
+	font-size: 14px;
+	line-height: 1;
+}
+
+aside.test-form-wrap p code.success {
+	background: #a4dbd7;
+}
+
+aside.test-form-wrap p code.error {
+	background: #dda399;
+}
+
+aside.test-form-wrap p code.response-code {
+	padding: 4px;
+	margin-top: 8px;
+	line-height: 1.43;
+}
+
+.page-wrapper .dark-box {
+	background: #C5CED9;
+}
+
+.content blockquote {
+	background: #C5CED9;
+	padding: 0 20px;
+    margin-top: -40px;
+}
+
+.content blockquote p {
+	background: #C5CED9;
+	border: none;
+	border-radius: 0;
+	padding: 0;
+	box-shadow: none;
+	font-family: 'TT Hoves Regular';
+    font-weight: 400;
+	font-size: 16px;
+	line-height: 24px;
+	color: #101213;
+	margin-bottom: 16px;
+}
+
+.content blockquote p a {
+	border-bottom: none;
+	color: #fff;
+	text-decoration: underline;
+}
+
+.content pre {
+	background-color: #6C808C;
+	padding: 4px 13px 14px 27px;
+	text-shadow: none;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    border-bottom: 45px solid #FFFFFF;
+}
+
+.content pre code:first-line {
+	line-height: 0;
+}
+
+.content pre code.highlight .hljs-attribute {
+	color: #FFFFFF;
+	margin: 0;
+	padding: 0;
+}
+
+.content pre code.highlight .hljs-number {
+	color: #FFFFFF;
+}
+
+.content pre code.highlight .hljs-value .hljs-string {
+	color: #FFFFFF;
+}
+
+.content h1.hidden {
+	line-height: 0;
+	visibility: hidden;
+	margin: 0 !important;
+}
+
+/*LAYOUT STYLES*/
+html {
+	height: 100%;
+}
+
+body.docs-layout {
+	height: 100%;
+	position: relative;
+	margin: 0;
+	padding: 0;
+	overflow-y: hidden;
+}
+
+body.docs-layout .main-wrapper {
+	height: calc(100% - 72px);
+	padding-top: 72px;
+	display: block;
+}
+
+.menu-bar {
+	height: 70px;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	border-bottom: 1px solid #C5CED9;
+	z-index: 99;
+	background: #fff;
+}
+
+.menu-bar .logo {
+	display: block;
+	float: left;
+	height: 40px;
+	margin: 16px 40px 0 40px;
+}
+
+.menu-bar .menu-buttons {
+	float: right;
+	margin-top: 12px;
+	margin-right: 40px;
+}
+
+.menu-bar .menu-buttons a {
+	text-decoration: none;
+	display: inline-block;
+	margin-left: 32px;
+	line-height: 24px;
+	font-family: 'TT Hoves Medium';
+	font-size: 16px;
+	margin-top: 16px;
+	color: #101213;
+}
+
+.menu-bar .menu-buttons a.signin {
+	margin-top: 0;
+	border: 2px solid #FF2C58;
+	padding: 8px 24px;
+}
+
+.docs-iframe {
+	display: block;
+	height: 100%;
+	width: 100%;
+}
+
+.login-wrapper {
+	width: 623px;
+	margin: 0 auto;
+}
+
+.main-wrapper .login-wrapper h1 {
+	font-family: 'TT Hoves SemiBold';
+	font-size: 48px;
+	font-weight: normal;
+	line-height: 56px;
+	padding: 0;
+	margin: 90px 0 30px 0;
+}
+
+.main-wrapper .login-wrapper .input {
+	width: 100%;
+	padding: 8px 12px;
+	display: block;
+	background: #FFFFFF;
+	border: 2px solid #D3D9DD;
+	box-sizing: border-box;
+	border-radius: 4px;
+	font-family: 'TT Hoves Regular';
+	font-weight: normal;
+	font-size: 14px;
+	line-height: 24px;
+	color: #6C808C;
+	margin-bottom: 50px;
+}
+
+.main-wrapper .login-wrapper .submit-btn {
+	display: block;
+	background: #FFFFFF;
+    border: 2px solid #FF2C58 !important;
+	padding: 8px 24px;
+    width: 200px;
+	font-family: 'TT Hoves Medium';
+	font-size: 16px;
+	line-height: 24px;
+	color: #101213;
+	text-align: center;
+	border: none;
+	cursor: pointer;
+}

@@ -1,0 +1,67 @@
+version: "3"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile-api
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+    container_name: api
+    environment:
+      APP_NAME: Platform2
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8080
+      ASSET_URL: http://localhost:8080
+      APP_KEY: base64:9Woz3rIVvhrXTN8oDY3pIq5f9Jljfq6+Q5U60hd3oJg=
+      APP_PORT: 8080
+      LOG_LEVEL: debug
+      LOG_CHANNEL: stdout
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: mysql
+      DB_USERNAME: mysql
+      DB_PASSWORD: mysql
+      USE_TEMP_ENVIRONMENT: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - qworkers
+
+  qworkers:
+    build:
+      context: .
+      dockerfile: Dockerfile-qworkers
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+    container_name: qworkers
+    environment:
+      APP_NAME: Platform2
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: base64:9Woz3rIVvhrXTN8oDY3pIq5f9Jljfq6+Q5U60hd3oJg=
+      LOG_LEVEL: debug
+      LOG_CHANNEL: stdout
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: mysql
+      DB_USERNAME: mysql
+      DB_PASSWORD: mysql
+      USE_TEMP_ENVIRONMENT: "true"
+    depends_on:
+      - db
+
+  db:
+    image: docker.io/mysql:8
+    container_name: db
+    environment:
+      MYSQL_ROOT_PASSWORD: mysql
+      MYSQL_DATABASE: mysql
+      MYSQL_USER: mysql
+      MYSQL_PASSWORD: mysql

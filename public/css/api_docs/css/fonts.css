@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'TT Hoves Regular';
+  src: url('../fonts/TT Hoves Regular.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'TT Hoves SemiBold';
+    src: url('../fonts/TT Hoves DemiBold.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'TT Hoves Medium';
+    src: url('../fonts/TT Hoves Medium.otf') format('opentype');
+}
+

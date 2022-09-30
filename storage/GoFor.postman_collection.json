@@ -1,0 +1,1557 @@
+{
+	"info": {
+		"_postman_id": "5c0d1202-892e-406e-88de-03435beadd20",
+		"name": "GoFor",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Get Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "{{ user_name }}",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "{{ user_pass }}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forgot Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "{{ user_name }}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/password/forgot",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"password",
+								"forgot"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set/Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "token",
+									"value": "AlHKD2y0NC9Q3kPDvlj4ts10rOnb5y9EEXEephWF1vwwiDPkREOsaONrlFng",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "{{ user_pass }}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/password/reset",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"password",
+								"reset"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Profile",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1MTg0NzAxLCJleHAiOjE2NTU0NDM5MDEsIm5iZiI6MTY1NTE4NDcwMSwianRpIjoiR0w1UEdsWmJzQ05hcTN1YyIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.PreD7zJPjRiQ2WsxtzNn9NQO4eVmk0TLNAzz4y4J4yo",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Notification Preferences",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjUzOTc0NTE2LCJleHAiOjE2NTQyMzM3MTYsIm5iZiI6MTY1Mzk3NDUxNiwianRpIjoieUQ3Y2xyQ05jbTByY1NmSyIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.s7K4j9S5r_TJ2EngX5oDXWZcPNYzqLBAAsv6ee_RiTw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/profile/notification_preferences",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"profile",
+								"notification_preferences"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Notification Preferences",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1MTg0NzAxLCJleHAiOjE2NTU0NDM5MDEsIm5iZiI6MTY1NTE4NDcwMSwianRpIjoiR0w1UEdsWmJzQ05hcTN1YyIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.PreD7zJPjRiQ2WsxtzNn9NQO4eVmk0TLNAzz4y4J4yo",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customer_email\": 1,\n    \"customer_sms\": 1,\n    \"customer_voice\": 1,\n    \"customer_account\": 1,\n    \"customer_marketing\": 1,\n    \"consignee_email\": 1,\n    \"consignee_sms\": 1,\n    \"consignee_voice\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/profile/notification_preferences",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"profile",
+								"notification_preferences"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Speed Services",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1NzI3OTYzLCJleHAiOjE2NTU5ODcxNjMsIm5iZiI6MTY1NTcyNzk2MywianRpIjoieUJLU3hEdVFiNHI0RWxHSSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.rSENy6g-XpCIz2weGhucvc8ZRPx6_5DhbWP19BYW1YY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/profile/speed_services",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"profile",
+								"speed_services"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Deliveries",
+			"item": [
+				{
+					"name": "Create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1Nzg5NzI2LCJleHAiOjE2NTYwNDg5MjYsIm5iZiI6MTY1NTc4OTcyNiwianRpIjoiYTRUN3paOHlOVVozOENIWiIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.ZroPkxjrbvJTLFJedNKRmffn95OAzn1qaCTQOtgFRRs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"speed_service\": \"NEXT_DAY\",\n    \"pickup\": {\n        \"store_id\": \"PP01\",\n        \"address\": {\n            \"type\": \"BUSINESS\",\n            \"name\": \"Pianno Pianno\",\n            \"address_line1\": \"1579 Carronbridge Circle\",\n            \"address_line2\": \"Kanata\",\n            \"location\": \"Front door\",\n            \"landmark\": \"Beside tree\",\n            \"city\": \"Ottawa\",\n            \"state_province\": \"CA-ON\",\n            \"country\": \"CA\",\n            \"postal_zip_code\": \"K2M\"\n        },\n        \"pick_up_phone_number\": \"+16132522610\",\n        \"contacts\": [\n            {\n                \"type\": \"BUSINESS\",\n                \"first_name\": \"Brenden\",\n                \"last_name\": \"Piunno\",\n                \"notification_type\": \"EMAIL\",\n                \"phone_number\": \"+18779876543\",\n                \"email\": \"shipping@company.com\"\n            },\n            {\n                \"type\": \"PERSON\",\n                \"first_name\": \"Brenden\",\n                \"last_name\": \"Piunno\",\n                \"notification_type\": \"SMS\",\n                \"phone_number\": \"+18771231212\",\n                \"email\": \"jdoe123@company.com\"\n            }\n        ]\n    },\n    \"dropoff\": {\n        \"store_id\": \"PPO328\",\n        \"address\": {\n            \"name\": \"Freshco\",\n            \"type\": \"BUSINESS\",\n            \"address_line1\": \"1577 Carronbridge Circle\",\n            \"address_line2\": \"Ottawa, Ontario\",\n            \"unit_number\": \"\",\n            \"buzzer_code\": \"\",\n            \"location\": \"Backdoor Entrance\",\n            \"landmark\": \"Beside garbage bins\",\n            \"city\": \"Ottawa\",\n            \"state_province\": \"CA-ON\",\n            \"country\": \"CA\",\n            \"postal_zip_code\": \"K2M\"\n        },\n        \"consignee_phone_number\": \"+16132522610\",\n        \"consignee_email\": \"kazem.ihab@gmail.com\",\n        \"consignee_first_name\": \"Test\",\n        \"consignee_last_name\": \"Tester\",\n        \"contacts\": [\n            {\n                \"type\": \"BUSINESS\",\n                \"first_name\": \"John\",\n                \"last_name\": \"Doe\",\n                \"notification_type\": \"SMS\",\n                \"phone_number\": \"+18779876543\",\n                \"email\": \"shipping@company.com\"\n            },\n            {\n                \"type\": \"PERSON\",\n                \"first_name\": \"John\",\n                \"last_name\": \"Doe\",\n                \"notification_type\": \"NONE\",\n                \"phone_number\": \"+18771231212\",\n                \"email\": \"jdoe123@company.com\"\n            }\n        ]\n    },\n    \"packages\": [\n        {\n            \"tracking_number\": \"\",\n            \"name\": \"Spirit II E-92\",\n            \"description\": \"Propane Grill\",\n            \"quantity\": 1,\n            \"value\": \"100.00\",\n            \"value_currency\": \"USD\",\n            \"weight\": \"10.10\",\n            \"weight_uom\": \"KG\",\n            \"dimensions\": {\n                \"length\": \"25\",\n                \"width\": \"5\",\n                \"height\": \"25\",\n                \"uom\": \"IN\"\n            },\n            \"special_instructions\": {\n                \"fragile\": 1,\n                \"hazardous\": 1,\n                \"stackable\": 1\n            }\n        }\n    ],\n    \"special_instructions\": \"cash on delivery!\",\n    \"ready_for_pickup\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/pointtopoint/deliveries",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"pointtopoint",
+								"deliveries"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1Nzg5NzI2LCJleHAiOjE2NTYwNDg5MjYsIm5iZiI6MTY1NTc4OTcyNiwianRpIjoiYTRUN3paOHlOVVozOENIWiIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.ZroPkxjrbvJTLFJedNKRmffn95OAzn1qaCTQOtgFRRs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"speed_service\": \"NEXT_DAY\",\n    \"pickup\": {\n        \"store_id\": \"PP01\",\n        \"address\": {\n            \"type\": \"BUSINESS\",\n            \"name\": \"Pianno Pianno\",\n            \"address_line1\": \"1579 Carronbridge Circle\",\n            \"address_line2\": \"Kanata\",\n            \"location\": \"Front door\",\n            \"landmark\": \"Beside tree\",\n            \"city\": \"Ottawa\",\n            \"state_province\": \"CA-ON\",\n            \"country\": \"CA\",\n            \"postal_zip_code\": \"K2M\"\n        },\n        \"pick_up_phone_number\": \"+16132522610\",\n        \"contacts\": [\n            {\n                \"type\": \"BUSINESS\",\n                \"first_name\": \"Brenden\",\n                \"last_name\": \"Piunno\",\n                \"notification_type\": \"EMAIL\",\n                \"phone_number\": \"+18779876543\",\n                \"email\": \"shipping@company.com\"\n            },\n            {\n                \"type\": \"PERSON\",\n                \"first_name\": \"Brenden\",\n                \"last_name\": \"Piunno\",\n                \"notification_type\": \"SMS\",\n                \"phone_number\": \"+18771231212\",\n                \"email\": \"jdoe123@company.com\"\n            }\n        ]\n    },\n    \"dropoff\": {\n        \"store_id\": \"PPO328\",\n        \"address\": {\n            \"name\": \"Freshco\",\n            \"type\": \"BUSINESS\",\n            \"address_line1\": \"1577 Carronbridge Circle\",\n            \"address_line2\": \"Ottawa, Ontario\",\n            \"unit_number\": \"\",\n            \"buzzer_code\": \"\",\n            \"location\": \"Backdoor Entrance\",\n            \"landmark\": \"Beside garbage bins\",\n            \"city\": \"Ottawa\",\n            \"state_province\": \"CA-ON\",\n            \"country\": \"CA\",\n            \"postal_zip_code\": \"K2M\"\n        },\n        \"consignee_phone_number\": \"+16132522610\",\n        \"consignee_email\": \"kazem.ihab@gmail.com\",\n        \"consignee_first_name\": \"Test\",\n        \"consignee_last_name\": \"Tester\",\n        \"contacts\": [\n            {\n                \"type\": \"BUSINESS\",\n                \"first_name\": \"John\",\n                \"last_name\": \"Doe\",\n                \"notification_type\": \"SMS\",\n                \"phone_number\": \"+18779876543\",\n                \"email\": \"shipping@company.com\"\n            },\n            {\n                \"type\": \"PERSON\",\n                \"first_name\": \"John\",\n                \"last_name\": \"Doe\",\n                \"notification_type\": \"NONE\",\n                \"phone_number\": \"+18771231212\",\n                \"email\": \"jdoe123@company.com\"\n            }\n        ]\n    },\n    \"packages\": [\n        {\n            \"tracking_number\": \"\",\n            \"name\": \"Spirit II E-92\",\n            \"description\": \"Propane Grill\",\n            \"quantity\": 1,\n            \"value\": \"100.00\",\n            \"value_currency\": \"USD\",\n            \"weight\": \"10.10\",\n            \"weight_uom\": \"KG\",\n            \"dimensions\": {\n                \"length\": \"25\",\n                \"width\": \"5\",\n                \"height\": \"25\",\n                \"uom\": \"IN\"\n            },\n            \"special_instructions\": {\n                \"fragile\": 1,\n                \"hazardous\": 1,\n                \"stackable\": 1\n            }\n        }\n    ],\n    \"special_instructions\": \"cash on delivery! updated2\",\n    \"ready_for_pickup\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/deliveries/:delivery_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"deliveries",
+								":delivery_id"
+							],
+							"variable": [
+								{
+									"key": "delivery_id",
+									"value": "86784611"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjQ5ODcwNzE5LCJleHAiOjE2NTAxMjk5MTksIm5iZiI6MTY0OTg3MDcxOSwianRpIjoiM0FkYXNXWG5jTkhmRDdDMiIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.QMUyB1txNNFoQGgm6FFqdiA-IvMaqfwUZg9ySSIx0L0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/deliveries/:delivery_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"deliveries",
+								":delivery_id"
+							],
+							"variable": [
+								{
+									"key": "delivery_id",
+									"value": "PPSD12481926"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Delivery",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1Nzg5NzI2LCJleHAiOjE2NTYwNDg5MjYsIm5iZiI6MTY1NTc4OTcyNiwianRpIjoiYTRUN3paOHlOVVozOENIWiIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.ZroPkxjrbvJTLFJedNKRmffn95OAzn1qaCTQOtgFRRs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/deliveries/:delivery_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"deliveries",
+								":delivery_id"
+							],
+							"variable": [
+								{
+									"key": "delivery_id",
+									"value": "86784611"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Deliveries",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZGV2LWVhc3R1czItZGV2LWFwaS1kZXYuYXp1cmV3ZWJzaXRlcy5uZXQvYXBpL2xvZ2luIiwiaWF0IjoxNjUzMDI0MjgzLCJleHAiOjE2NTMwMjc4ODMsIm5iZiI6MTY1MzAyNDI4MywianRpIjoiYVIxMDhpUWFjbmpHeEpsbSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.4WMMdzXjcFyUEK4LnmTf5gzicjfb7isWcJTaZydTxpQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/deliveries?page=1&per_page=20&sort_by=delivery_date&sort_order=desc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"deliveries"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "20"
+								},
+								{
+									"key": "sort_by",
+									"value": "delivery_date"
+								},
+								{
+									"key": "sort_order",
+									"value": "desc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Delivery Labels",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vcHJvZC1lYXN0dXMyLWRldi1hcGkuYXp1cmV3ZWJzaXRlcy5uZXQvYXBpL2xvZ2luIiwiaWF0IjoxNjU0NjkyMzQ2LCJleHAiOjE2NTQ2OTU5NDYsIm5iZiI6MTY1NDY5MjM0NiwianRpIjoiWWVqZE5vOHVEMnNuSjZiZiIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.XK_ZEY8Y0r3qKweuy_thNdgMkbTfO4pKID7aTWhVHPU",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/deliveries/:delivery_id/labels",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"deliveries",
+								":delivery_id",
+								"labels"
+							],
+							"variable": [
+								{
+									"key": "delivery_id",
+									"value": "91635337"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Delivery Label",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vcHJvZC1lYXN0dXMyLWRldi1hcGkuYXp1cmV3ZWJzaXRlcy5uZXQvYXBpL2xvZ2luIiwiaWF0IjoxNjU0NjkyMzQ2LCJleHAiOjE2NTQ2OTU5NDYsIm5iZiI6MTY1NDY5MjM0NiwianRpIjoiWWVqZE5vOHVEMnNuSjZiZiIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.XK_ZEY8Y0r3qKweuy_thNdgMkbTfO4pKID7aTWhVHPU",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/deliveries/:delivery_id/labels/:tracking_number",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"deliveries",
+								":delivery_id",
+								"labels",
+								":tracking_number"
+							],
+							"variable": [
+								{
+									"key": "delivery_id",
+									"value": "91635337"
+								},
+								{
+									"key": "tracking_number",
+									"value": "PPND28897888417336"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Proof of Deliveries",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1MTg0NzAxLCJleHAiOjE2NTU0NDM5MDEsIm5iZiI6MTY1NTE4NDcwMSwianRpIjoiR0w1UEdsWmJzQ05hcTN1YyIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.PreD7zJPjRiQ2WsxtzNn9NQO4eVmk0TLNAzz4y4J4yo",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/deliveries/:delivery_id/pods",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"deliveries",
+								":delivery_id",
+								"pods"
+							],
+							"variable": [
+								{
+									"key": "delivery_id",
+									"value": "67377819"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Updates",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1MTg0NzAxLCJleHAiOjE2NTU0NDM5MDEsIm5iZiI6MTY1NTE4NDcwMSwianRpIjoiR0w1UEdsWmJzQ05hcTN1YyIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.PreD7zJPjRiQ2WsxtzNn9NQO4eVmk0TLNAzz4y4J4yo",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/deliveries/:delivery_id/updates/:tracking_number",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"deliveries",
+								":delivery_id",
+								"updates",
+								":tracking_number"
+							],
+							"variable": [
+								{
+									"key": "delivery_id",
+									"value": "67377819"
+								},
+								{
+									"key": "tracking_number",
+									"value": "PPSD40269555958582"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Print Labels",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZGV2LWVhc3R1czItZGV2LWFwaS1xYS5henVyZXdlYnNpdGVzLm5ldC9hcGkvbG9naW4iLCJpYXQiOjE2NTM0ODUwNzcsImV4cCI6MTY1MzQ4ODY3NywibmJmIjoxNjUzNDg1MDc3LCJqdGkiOiJQUUlmS2M3aFlpZkhqclpZIiwic3ViIjoiNSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.jljEVBZ-k7XHJ9Cm67nPW13qiKjgBgSFjymkC-6dvXQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/deliveries/:delivery_id/print_labels",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"deliveries",
+								":delivery_id",
+								"print_labels"
+							],
+							"variable": [
+								{
+									"key": "delivery_id",
+									"value": "16750124"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Packages",
+			"item": [
+				{
+					"name": "Get Package Sample",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjUzOTc2NzA0LCJleHAiOjE2NTQyMzU5MDQsIm5iZiI6MTY1Mzk3NjcwNCwianRpIjoiZGdMN0lwZzZSZEIxNDFweiIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.dt3X2LLpiQ1T8oCCvBI9aNsqjWyfBn6sqol4J-rZTLA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/packages/:package_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"packages",
+								":package_id"
+							],
+							"variable": [
+								{
+									"key": "package_id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Package Samples",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjUzOTc2NzA0LCJleHAiOjE2NTQyMzU5MDQsIm5iZiI6MTY1Mzk3NjcwNCwianRpIjoiZGdMN0lwZzZSZEIxNDFweiIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.dt3X2LLpiQ1T8oCCvBI9aNsqjWyfBn6sqol4J-rZTLA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/packages/list_samples",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"packages",
+								"list_samples"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Package Sample",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjUzOTc2NzA0LCJleHAiOjE2NTQyMzU5MDQsIm5iZiI6MTY1Mzk3NjcwNCwianRpIjoiZGdMN0lwZzZSZEIxNDFweiIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.dt3X2LLpiQ1T8oCCvBI9aNsqjWyfBn6sqol4J-rZTLA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Spirit II E-92\",\n    \"description\": \"Propane Grill\",\n    \"value\": \"100.00\",\n    \"value_currency\": \"USD\",\n    \"weight\": \"10.10\",\n    \"weight_uom\": \"KG\",\n    \"length\": \"25\",\n    \"width\": \"5\",\n    \"height\": \"25\",\n    \"dimension_uoms\": \"IN\",\n    \"special_instructions\": [\n        \"HAZARDOUS\",\n        \"FRAGILE\"\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/packages/create_sample",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"packages",
+								"create_sample"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Package Sample",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjUzOTc2NzA0LCJleHAiOjE2NTQyMzU5MDQsIm5iZiI6MTY1Mzk3NjcwNCwianRpIjoiZGdMN0lwZzZSZEIxNDFweiIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.dt3X2LLpiQ1T8oCCvBI9aNsqjWyfBn6sqol4J-rZTLA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Spirit II E-92\",\n    \"description\": \"Propane Grill\",\n    \"value\": \"100.00\",\n    \"value_currency\": \"USD\",\n    \"weight\": \"0.00\",\n    \"weight_uom\": \"KG\",\n    \"length\": \"25\",\n    \"width\": \"5\",\n    \"height\": \"25\",\n    \"dimension_uoms\": \"IN\",\n    \"special_instructions\": [\n        \"STACKABLE\",\n        \"FRAGILE\"\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/packages/:package_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"packages",
+								":package_id"
+							],
+							"variable": [
+								{
+									"key": "package_id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Package Sample Copy 2",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjUzOTc2NzA0LCJleHAiOjE2NTQyMzU5MDQsIm5iZiI6MTY1Mzk3NjcwNCwianRpIjoiZGdMN0lwZzZSZEIxNDFweiIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.dt3X2LLpiQ1T8oCCvBI9aNsqjWyfBn6sqol4J-rZTLA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/packages/:package_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"packages",
+								":package_id"
+							],
+							"variable": [
+								{
+									"key": "package_id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Stores",
+			"item": [
+				{
+					"name": "Get Store",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1Mjk2NjA1LCJleHAiOjE2NTU1NTU4MDUsIm5iZiI6MTY1NTI5NjYwNSwianRpIjoiMXlWZlhpTExWNXI2TlhLVyIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.RvtT-JwNm7r8jOGUecuszaA4D-xRG7IW1tPYWrIUvNg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/stores/:store_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"stores",
+								":store_id"
+							],
+							"variable": [
+								{
+									"key": "store_id",
+									"value": "test_store"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Stores",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1Mjk2NjA1LCJleHAiOjE2NTU1NTU4MDUsIm5iZiI6MTY1NTI5NjYwNSwianRpIjoiMXlWZlhpTExWNXI2TlhLVyIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.RvtT-JwNm7r8jOGUecuszaA4D-xRG7IW1tPYWrIUvNg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/stores?type=dropoff",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"stores"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "dropoff"
+								},
+								{
+									"key": "search",
+									"value": "toronto",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Store",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1Mjk2NjA1LCJleHAiOjE2NTU1NTU4MDUsIm5iZiI6MTY1NTI5NjYwNSwianRpIjoiMXlWZlhpTExWNXI2TlhLVyIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.RvtT-JwNm7r8jOGUecuszaA4D-xRG7IW1tPYWrIUvNg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"dropoff\",\n    \"store_id\": \"test_store2\",\n    \"name\": \"Test Store\",\n    \"open_hours\": [\n        {\n            \"start_time\": \"12:00\",\n            \"end_time\": \"20:00\",\n            \"day_of_week\": \"Mon\"\n        },\n        {\n            \"start_time\": \"12:00\",\n            \"end_time\": \"20:00\",\n            \"day_of_week\": \"Tue\"\n        },\n        {\n            \"start_time\": \"12:00\",\n            \"end_time\": \"20:00\",\n            \"day_of_week\": \"Wed\"\n        }\n    ],\n    \"contact\": {\n        \"first_name\": \"John\",\n        \"last_name\": \"Smith\",\n        \"email\": \"test@test.com\",\n        \"phone_number\": \"+12312345678\"\n    },\n    \"address\": {\n        \"type\": \"BUSINESS\",\n        \"line1\": \"Test Address\",\n        \"line2\": null,\n        \"unit_number\": null,\n        \"buzzer_code\": \"test\",\n        \"location\": \"test\",\n        \"landmark\": \"some special instructions\",\n        \"city\": \"Toronto\",\n        \"postal_zip_code\": \"M5S\",\n        \"state_province\": \"CA-ON\",\n        \"country\": \"CA\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/stores",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"stores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Edit Store",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1Mjk2NjA1LCJleHAiOjE2NTU1NTU4MDUsIm5iZiI6MTY1NTI5NjYwNSwianRpIjoiMXlWZlhpTExWNXI2TlhLVyIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.RvtT-JwNm7r8jOGUecuszaA4D-xRG7IW1tPYWrIUvNg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"dropoff\",\n    \"name\": \"Test Store 2\",\n    \"open_hours\": [\n        {\n            \"start_time\": \"10:00\",\n            \"end_time\": \"20:00\",\n            \"day_of_week\": \"Mon\"\n        },\n        {\n            \"start_time\": \"12:00\",\n            \"end_time\": \"20:00\",\n            \"day_of_week\": \"Tue\"\n        },\n        {\n            \"start_time\": \"12:00\",\n            \"end_time\": \"20:00\",\n            \"day_of_week\": \"Wed\"\n        },\n        {\n            \"start_time\": \"12:00\",\n            \"end_time\": \"20:00\",\n            \"day_of_week\": \"Fri\"\n        }\n    ],\n    \"contact\": {\n        \"first_name\": \"John\",\n        \"last_name\": \"Smith\",\n        \"email\": \"test@test.com\",\n        \"phone_number\": \"+12312345678\"\n    },\n    \"address\": {\n        \"type\": \"BUSINESS\",\n        \"line1\": \"Test Address 2\",\n        \"line2\": null,\n        \"unit_number\": null,\n        \"buzzer_code\": \"test\",\n        \"location\": \"test\",\n        \"landmark\": \"some special instructions\",\n        \"city\": \"Toronto\",\n        \"postal_zip_code\": \"M5S\",\n        \"state_province\": \"CA-ON\",\n        \"country\": \"CA\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/stores/:store_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"stores",
+								":store_id"
+							],
+							"variable": [
+								{
+									"key": "store_id",
+									"value": "test_store2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Store",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU1Mjk2NjA1LCJleHAiOjE2NTU1NTU4MDUsIm5iZiI6MTY1NTI5NjYwNSwianRpIjoiMXlWZlhpTExWNXI2TlhLVyIsInN1YiI6IjUiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.RvtT-JwNm7r8jOGUecuszaA4D-xRG7IW1tPYWrIUvNg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/stores/:store_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"stores",
+								":store_id"
+							],
+							"variable": [
+								{
+									"key": "store_id",
+									"value": "PPO732"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Webhooks",
+			"item": [
+				{
+					"name": "Delivery Statuses",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-FE-Signature",
+								"value": "3f20bf9c124f442de98fc2c919b2122534a9ed155ff1baf7628586b3a85247b2",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"order_number\": \"47687739\",\n    \"fareye_status\": \"Order Locked For Routing\",\n    \"fareye_status_code\": \"DELIVERY_SUCCESS\",\n    \"status_received_at\": \"2022-01-25 20:41:00\",\n    \"last_updated_at\": \"2022-01-28 07:01:35\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/webhook/fareye/deliveries",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"webhook",
+								"fareye",
+								"deliveries"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Package Statuses",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-FE-Signature",
+								"value": "035a3cd24767fb65665d714d563afac92f1efa4495f37b4610fd163ed3cb4261",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"order_no\": \"67377819\",\n    \"type\": \"tracking\",\n    \"value\": \"PPSD40269555958582\",\n    \"fareye_status\": \"Damaged at Pickup\",\n    \"fareye_status_code\": \"OUT_FOR_DELIVERY\",\n    \"fareye_status_description\": \"GoForOrder GOF_100 is confirmed\",\n    \"status_received_at\": \"2022-05-04 15:48:12\",\n    \"last_updated_at\": \"2022-01-28 07:01:35\",\n    \"comments\": \" any special comment\",\n    \"expected_delivery_date\": \"2022-01-25 20:41:00\",\n    \"estimated_delivery_date\": \"2022-01-25 20:41:00\",\n    \"received_by\": \"Summerhill Market - Annex\",\n    \"relation\": \"test\",\n    \"epod\": \"http://test.com\",\n    \"signature\": \"http://test.com\",\n    \"customer_name\": \"Summerhill Market - Annex\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/webhook/fareye/packages",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"webhook",
+								"fareye",
+								"packages"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delivery Labels",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-FE-Signature",
+								"value": "ef7346cc9d9773d5da4262c19a30c5520d895f3cfb0c4af0f90a3edc84f5d467",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"tracking_number\": \"PPND47849088412025\",\n    \"LabelURL\": \"https://www.fareye.co/img/2022-06-06/446/custom_pdf_Shipping_Label_1654548847938_1238911831_a1b010e4-9e54-4e53-8270-2916e0925a0f.pdf\",\n    \"order_number\": \"91635337\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/webhook/fareye/labels",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"webhook",
+								"fareye",
+								"labels"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Proof of Deliveries",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-FE-Signature",
+								"value": "beeb0d02ddc69d6d3bc334890f9319d9af9750ac12dfcd1af3d2e69b162d2087",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"order_number\": \"67377819\",\n    \"fareye_status\": \"Pickup Success\",\n    \"fareye_status_code\": \"PICKUP_SUCCESS\",\n    \"approver_name\": \"john smith\",\n    \"pods\": [\n        {\n            \"url\": \"https://staging.fareye.co/img/2022-03-21/6021/cust_kshitiz_gof_1647845837675.jpg\"\n        },\n        {\n            \"url\": \"https://staging.fareye.co/img/2022-03-21/6021/cust_kshitiz_gof_1647845837673.jpg\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/webhook/fareye/pods",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"webhook",
+								"fareye",
+								"pods"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Report",
+			"item": [
+				{
+					"name": "Piano Piano Finance Report",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjU2MzMyNzk0LCJleHAiOjE2NTY1OTE5OTQsIm5iZiI6MTY1NjMzMjc5NCwianRpIjoiQ1dYOW1PZUxGZnB6VmxKSCIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.rSjhJyDqDCfYEwYI0P5eh5K4XbjGdv2-UEkGPfnAJQo",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/report/p2_finance?date_start=2022-01-01&date_end=2022-08-01",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"report",
+								"p2_finance"
+							],
+							"query": [
+								{
+									"key": "date_start",
+									"value": "2022-01-01"
+								},
+								{
+									"key": "date_end",
+									"value": "2022-08-01"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Test GET",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNjUyMTE0MjMxLCJleHAiOjE2NTIzNzM0MzEsIm5iZiI6MTY1MjExNDIzMSwianRpIjoiZTFPZjVBa3k5RGdobXpHYSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.it11jQy3mNwIq-88mJ896rwc1SAoYItl_gpsZSM98JI",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": []
+				},
+				"url": {
+					"raw": "{{base_url}}/api/test",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"test"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test POST",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvYXBpXC9sb2dpbiIsImlhdCI6MTY0ODUzNDE3OSwiZXhwIjoxNjQ4NTM0MjM5LCJuYmYiOjE2NDg1MzQxNzksImp0aSI6IlZnYWR4MER2amxnT2xVdTUiLCJzdWIiOjIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.MlFn8Zhdxk862rIzV8mhsN5lIO8cQJd7JqWHw5cMcQQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/test",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"test"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test FarEye Webhook Header",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "X-FE-Signature",
+						"value": "946c217bd786ab817863b8f38e87c72da41de23d6d3c6ce92710cf4724fbc08f",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"order_no\": \"\",\n  \"value\": \"TST_APR04_0013\",\n  \"fareye_status\": \"\",\n  \"fareye_status_code\": \"\",\n  \"fareye_status_description\": \"\",\n  \"carrier_code\": \"ARAMEX\",\n  \"carrier_status\": \"SH003\",\n  \"carrier_status_code\": \"SH003\",\n  \"carrier_status_description\": \"\",\n  \"carrier_sub_status\": \"\",\n  \"carrier_sub_status_code\": \"\",\n  \"carrier_sub_status_description\": \"\",\n  \"status_received_at\": \"2022-04-04 08:54:46\",\n  \"location_code\": \"Riyadh, Saudi Arabia\",\n  \"location_name\": \"Riyadh, Saudi Arabia\",\n  \"destination_location\": \"\",\n  \"latitude\": 0,\n  \"longitude\": 0,\n  \"last_updated_at\": \"2022-04-04 06:01:35\",\n  \"carrier_status_time_gmt\": \"2022-04-04 08:54:46\",\n  \"status_identifier_value\": \"Forward\",\n  \"shipment_mode\": \"\",\n  \"extra_info\": {\n    \"comments\": \"#Comments- | #GrossWeight- 1 | #ChargeableWeight- 1 | #WeightUnit- KG | #ExpectedDate- \",\n    \"received_by\": \"\",\n    \"customer_code\": \"\",\n    \"customer_name\": \"\"\n  },\n  \"info\": null\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/test_fareye_webhook_header",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"test_fareye_webhook_header"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000"
+		},
+		{
+			"key": "base_url",
+			"value": "https://dev-useast2-api-staging.go-for.co",
+			"disabled": true
+		},
+		{
+			"key": "base_url",
+			"value": "https://dev-useast2-api-dev.go-for.co",
+			"disabled": true
+		},
+		{
+			"key": "base_url",
+			"value": "https://dev-useast2-api-qa.go-for.co",
+			"disabled": true
+		},
+		{
+			"key": "base_url",
+			"value": "https://temp-dev-api-40.azurewebsites.net",
+			"disabled": true
+		},
+		{
+			"key": "base_url",
+			"value": "https://api.deliverbetter.com",
+			"disabled": true
+		}
+	]
+}

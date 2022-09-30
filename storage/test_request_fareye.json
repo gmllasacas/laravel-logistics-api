@@ -1,0 +1,63 @@
+[
+    {
+        "referenceNumber": "dad1b2be-789e-4435-b657-7b7933601cf4",
+        "processDefinitionCode": "order_booking",
+        "processData": {
+            "service_type": "Forward",
+            "order_number": "dad1b2be-789e-4435-b657-7b7933601cf4",
+            "merchant_code": "nfB2eT",
+            "type_of_order": "PointToPoint",
+            "type_of_service": "SameDay",
+            "origin_code": "THD101",
+            "origin_name": "Pianno Pianno",
+            "origin_address_line1": "1389 Market Street",
+            "origin_address_line2": "Building A",
+            "origin_landmark": "Beside garbage bins",
+            "origin_city": "San Diego",
+            "origin_province_state": "California",
+            "origin_postal_code": "M4W",
+            "origin_contact_number": "+18779876543",
+            "origin_preferred_start_time": "",
+            "origin_preferred_end_time": "",
+            "return_code": "THD101",
+            "return_name": "Pianno Pianno",
+            "return_address_line1": "1389 Market Street",
+            "return_address_line2": "Building A",
+            "return_landmark": "Beside garbage bins",
+            "return_city": "San Diego",
+            "return_province_state": "California",
+            "return_postal_code": "M4W",
+            "return_preferred_start_time": "",
+            "return_preferred_end_time": "",
+            "return_contact_number": "+18779876543",
+            "destination_code": "",
+            "destination_name": "Nehru Place",
+            "destination_address_line1": "1389 Market Street",
+            "destination_address_line2": "Building A",
+            "destination_landmark": "Beside garbage bins",
+            "destination_city": "San Diego",
+            "destination_province_state": "California",
+            "destination_postal_code": "M4W",
+            "destination_contact_number": "+18779876543",
+            "destination_preferred_start_time": "1970-01-01 00:00:00",
+            "destination_preferred_end_time": "1970-01-01 00:00:00",
+            "customer_email": "shipping@company.com",
+            "pod_signature_required": "True",
+            "special_delivery_instructions": "cash on delivery!",
+            "wait_time": "",
+            "item_array": [
+                {
+                    "item_reference_number": "12CF1CMYF",
+                    "item_name": "Spirit II E-92",
+                    "item_code": "",
+                    "item_status": "",
+                    "item_length": "48.00",
+                    "item_width": "26.00",
+                    "item_height": "57.00",
+                    "item_weight": "189.00",
+                    "item_value": "459"
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,48 @@
+FROM docker.io/library/php:7.4-fpm-alpine
+
+# Install packages and remove default server definition
+RUN apk --no-cache add \
+  curl \
+  supervisor
+
+COPY docker/php.ini       /etc/php/conf.d/custom.ini
+
+# Configure supervisord
+COPY docker/supervisord-qworkers.conf /etc/supervisor/conf.d/supervisord.conf
+
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
+
+RUN apk add --no-cache oniguruma-dev libxml2-dev autoconf gcc; \
+    pecl install -o -f redis; \
+    docker-php-ext-install \
+        bcmath \
+        ctype \
+        fileinfo \
+        json \
+        mbstring \
+        pdo_mysql \
+        tokenizer \
+        xml
+
+# Copy composer binary from the composer official docker image
+COPY --from=composer:2.2.2 /usr/bin/composer /usr/bin/composer
+
+# Configure SSL for Azure MySQL.
+# https://docs.microsoft.com/en-us/azure/mysql/howto-configure-ssl
+COPY ./docker/certs/azure.mysql.crt.pem /ssl/
+
+# Add application
+RUN mkdir -p /app/qworkers
+WORKDIR /app/qworkers
+
+COPY . .
+
+RUN composer update && \
+    composer install --optimize-autoloader --no-interaction --no-progress && \
+    # Adjust directory permissions
+    chown -R nobody:nobody .
+
+# Switch to use a non-root user from here on
+USER nobody
+
+CMD [ "/app/qworkers/docker/init.sh" ]

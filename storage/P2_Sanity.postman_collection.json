@@ -1,0 +1,357 @@
+{
+	"info": {
+		"_postman_id": "46ca9e51-4f10-4cd2-8d88-a80abd188aa5",
+		"name": "P2 Sanity",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "10995670"
+	},
+	"item": [
+		{
+			"name": "Get Token",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"  pm.response.to.have.status(200);});\r",
+							"\r",
+							"const responseJson = pm.response.json();\r",
+							"pm.collectionVariables.set(\"token\",responseJson.access_token);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "email",
+							"value": "orders@gfcrossdock.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "Test123!",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://dev-eastus2-dev-api-ci.azurewebsites.net/api/login",
+					"protocol": "https",
+					"host": [
+						"dev-eastus2-dev-api-ci",
+						"azurewebsites",
+						"net"
+					],
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Delivery -SameDay CTR",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const moment = require('moment')\r",
+							"pm.collectionVariables.set(\"startTime\", moment().add(7.00, 'hour').format(\"yyyy-MM-DDTHH:mm:ss\"))\r",
+							"pm.collectionVariables.set(\"endTime\", moment().add(8.08, 'hour').format(\"yyyy-MM-DDTHH:mm:ss\"))\r",
+							"pm.collectionVariables.set(\"orderNum\", pm.variables.replaceIn('GFRAUT{{$randomInt}}') )\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"  pm.response.to.have.status(200);});\r",
+							"\r",
+							"const responseJson = pm.response.json();\r",
+							"pm.collectionVariables.set(\"delivery_id\",responseJson.data.delivery_id);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{   \n    \"speed_service\": \"SAME_DAY\",\n    \"ready_for_pickup\": 0,\n    \"esignature\":0,    \n    \"reattempt\":1,\n    \"pickup\": {\n        \"store_id\": \"PP02\",\n        \"address\": {\n            \"type\": \"BUSINESS\",\n            \"name\": \"Pianno Pianno\",\n            \"address_line1\": \"88 Harbord St\",\n            \"address_line2\": \"\",\n            \"location\": \"Front door\",\n            \"landmark\": \"Beside tree\",\n            \"city\": \"Toronto\",\n            \"state_province\": \"CA-ON\",\n            \"country\": \"CA\",\n            \"postal_zip_code\": \"M5S\"\n        },\n        \"pick_up_phone_number\": \"+16132522610\",\n        \"contacts\": [\n            {\n                \"type\": \"BUSINESS\",\n                \"first_name\": \"Brenden\",\n                \"last_name\": \"\",\n                \"notification_type\": \"EMAIL\",\n                \"phone_number\": \"+18779876543\",\n                \"email\": \"shipping@company.com\"\n            },\n            {\n                \"type\": \"PERSON\",\n                \"first_name\": \"Brenden\",\n                \"last_name\": \"\",\n                \"notification_type\": \"SMS\",\n                \"phone_number\": \"+18771231212\",\n                \"email\": \"jdoe123@company.com\"\n            }\n        ]\n    },\n    \"dropoff\": {\n        \"store_id\":\"CTR828\",\n        \"address\": {\n            \"type\": \"BUSINESS\",\n            \"name\": \"Pianno Pianno\",\n            \"address_line1\": \"88 Harbord St\",\n            \"address_line2\": \"\",\n            \"location\": \"Porch\",\n            \"landmark\": \"Beside tree\",\n            \"city\": \"Toronto\",\n            \"state_province\": \"CA-ON\",\n            \"country\": \"CA\",\n            \"postal_zip_code\": \"M5S\"\n        },\n        \"consignee_first_name\": \"Soumya\",\n        \"consignee_last_name\": \"Dey\",\n        \"consignee_phone_number\": \"+16138692222\",\n        \"consignee_email\": \"ssd@gmail.com\",\n        \"contacts\": [\n            {\n                \"type\": \"BUSINESS\",\n                \"first_name\": \"John\",\n                \"last_name\": \"Doe\",\n                \"notification_type\": \"SMS\",\n                \"phone_number\": \"+18779876543\",\n                \"email\": \"shipping@company.com\"\n            },\n            {\n                \"type\": \"PERSON\",\n                \"first_name\": \"John\",\n                \"last_name\": \"Doe\",\n                \"notification_type\": \"NONE\",\n                \"phone_number\": \"+18771231212\",\n                \"email\": \"jdoe123@company.com\"\n            }\n        ]\n    },\n    \"packages\": [\n        {\n            \"order_number\": \"San-{{orderNum}}\",\n            \"tracking_number\": \"\",\n            \"name\": \"Sanity\",\n            \"description\": \"Shuttle\",\n            \"value\": \"100.01\",\n            \"value_currency\": \"USD\",\n            \"weight\": \"4.05\",\n            \"weight_uom\": \"LBS\",\n            \"dimensions\": {\n                \"length\": \"12\",\n                \"width\": \"12\",\n                \"height\": \"11\",\n                \"uom\": \"IN\"\n            },\n            \"special_instructions\": {\n                \"fragile\": 1,\n                \"hazardous\": 1,\n                \"stackable\": 1\n            },\n            \"quantity\": 1           \n        }\n    ],\n    \n    \"special_instructions\": \"This is a consolidated request created as part of platform sanity test...\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://dev-eastus2-dev-api-ci.azurewebsites.net/api/consolidated/deliveries",
+					"protocol": "https",
+					"host": [
+						"dev-eastus2-dev-api-ci",
+						"azurewebsites",
+						"net"
+					],
+					"path": [
+						"api",
+						"consolidated",
+						"deliveries"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Delivery Statuses",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"setTimeout(function(){}, 3000);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "https://dev-eastus2-dev-api-ci.azurewebsites.net/api/deliveries/:delivery_id",
+					"protocol": "https",
+					"host": [
+						"dev-eastus2-dev-api-ci",
+						"azurewebsites",
+						"net"
+					],
+					"path": [
+						"api",
+						"deliveries",
+						":delivery_id"
+					],
+					"variable": [
+						{
+							"key": "delivery_id",
+							"value": "{{delivery_id}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Delivery",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"  pm.response.to.have.status(200);});"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"setTimeout(function(){}, 3000);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{    \n    \"speed_service\": \"SAME_DAY\",\n    \"ready_for_pickup\": 1,\n    \"pickup\": {\n        \"address\": {\n            \"name\": \"Anthony\",\n            \"location\": \"Front door, beside tree\",\n            \"landmark\": \"In front of the city hall\"\n        },\n        \"pick_up_phone_number\": \"+16138694698\"\n    },\n    \"dropoff\": {\n        \"address\": {\n            \"name\": \"Loblaws\",\n            \"unit_number\": \"1551\",\n            \"buzzer_code\": \"101\",\n            \"location\": \"Frontdoor Entrance\",\n            \"landmark\": \"Beside garbage bins\"\n        },\n        \"consignee_phone_number\": \"+16138694698\",\n        \"consignee_email\": \"ssdqacorp@gmail.com\"\n    },\n    \"special_instructions\": \"Instructions Updated...Order is now ready for pickup\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://dev-eastus2-dev-api-ci.azurewebsites.net/api/deliveries/:delivery_id",
+					"protocol": "https",
+					"host": [
+						"dev-eastus2-dev-api-ci",
+						"azurewebsites",
+						"net"
+					],
+					"path": [
+						"api",
+						"deliveries",
+						":delivery_id"
+					],
+					"variable": [
+						{
+							"key": "delivery_id",
+							"value": "{{delivery_id}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Delivery Labels",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"  pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"/*pm.test(\"To Check if Value is Null\", () =>{\r",
+							"var responseJson = pm.response.json();\r",
+							"pm.expect(responseJson.data.labels).equal([]);\r",
+							"});*/"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"setTimeout(function(){}, 3000);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "https://dev-eastus2-dev-api-ci.azurewebsites.net/api/deliveries/:delivery_id/labels",
+					"protocol": "https",
+					"host": [
+						"dev-eastus2-dev-api-ci",
+						"azurewebsites",
+						"net"
+					],
+					"path": [
+						"api",
+						"deliveries",
+						":delivery_id",
+						"labels"
+					],
+					"variable": [
+						{
+							"key": "delivery_id",
+							"value": "{{delivery_id}}"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

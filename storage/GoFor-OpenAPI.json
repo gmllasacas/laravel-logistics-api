@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GoFor",
+    "version": "1.0",
+    "summary": "GoFor API",
+    "description": "GoFor API documentations"
+  },
+  "servers": [],
+  "paths": {
+    "/api_login": {
+      "post": {
+        "summary": "Get Token",
+        "operationId": "post-api_login",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "",
+                  "type": "object",
+                  "properties": {
+                    "full_name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "email": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "access_token": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "full_name",
+                    "email",
+                    "access_token"
+                  ],
+                  "x-examples": {
+                    "example-1": {
+                      "full_name": "Test User",
+                      "email": "test@test.com",
+                      "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiNGY2MTgwNDJlMmRmN2YyZGFkNDUxMjg3NTU0ZDBjMWQ3MDhmMGU3NThlNzRlNWM4MWZjNmRlNmE2NDA0NGZmZjYyZjgwNjUxZWVmMTk1ZjMiLCJpYXQiOjE2NDY2NjAzMDcuNDU5NDY0LCJuYmYiOjE2NDY2NjAzMDcuNDU5NDY4LCJleHAiOjE2NjI1NTc5MDcuNDM3ODQ1LCJzdWIiOiIxIiwic2NvcGVzIjpbXX0.is3cQ0cw5jEam_l-jqz7WbiKW13XTeoPDeUzLyNfoHdPs5BmgQooWSPkeNi7_Sj_W-vCT_q7z4C4NPHj-KHRT8edUWhVlV2KMkJyjWXYiWwYnQgYAwwyRNB38XUhCdMoItOB10nPme-xLjkhW3JNcFrBKQGILrw0lU7xEE_ccDxSi03yeJJV1mCoxp9o9uznGmWTV9OtiQgE611c4EejLqca6nZi86NE6ces3LfsfaPRSJctmlgMC3A9GzLgS-kbfhXSmNHD7iRzI_wVvBPQMjQEfZglKPdCzsfnGGOKddyN4Mn50ahsAPvIesCmVtggLZjC1OInVitpKHihSCyK3bfJz8vjbUN-_woN26HzkLUSfgIPuT5VHm0LGaZ3DmF88Lo_ubMP6X6sNAIdI5wcSwn0ATqjYG9QoqdmHmrmCDArtpCTyLaA_gXSRnXkp74VfKUBpN8GS8DWaOSTjcxHNkzVS11XjlNiaarI9AKPiPBmplhXEmrgHW-nPsfy72rXiEuymKuOVVtzm1q6eSVf8uI5FWya37vpgWTMCH9oDsNc2PFKCzs6R77ZNpC5by0-k3E2v2pB7ET3D4eiua10kqx7xWPBRbjr95LFo9TJGUALrfcvicUZooM8wk7muMDaAWq4Hsow93sYGx37CX4rR85L-srYCtKd5-oFNYk2UCU"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Get API Bearer access token",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "This parameter have to be the email for account",
+                    "default": "test@test.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "This parameter have to be the password for current user account",
+                    "default": 123123
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "securitySchemes": {
+      "access_token": {
+        "type": "oauth2",
+        "flows": {
+          "implicit": {
+            "authorizationUrl": "",
+            "refreshUrl": "",
+            "scopes": {}
+          }
+        },
+        "description": "Bearer token"
+      }
+    }
+  }
+}
